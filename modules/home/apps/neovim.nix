@@ -835,9 +835,10 @@
             end,
           })
 
-          require("matugen").setup()
+          local matugen_ok, matugen = pcall(require, "matugen")
+          if matugen_ok then matugen.setup() end
           local base16 = require("base16-colorscheme")
-          local colors = base16.colors
+          local colors = base16.colors or {}
 
           vim.api.nvim_set_hl(0, "StatusLineBold",     { fg = colors.base05, bold = true })
           vim.api.nvim_set_hl(0, "StatusLineMode",     { fg = colors.base0C, bold = true })
@@ -953,10 +954,10 @@
             callback = function() vim.cmd("redrawstatus") end,
           })
           local function clear_bg()
-            local base16 = require("base16-colorscheme").colors
+            local base16 = require("base16-colorscheme").colors or {}
             local transparent_bgs = {
-              [base16.base00] = true,
-              [base16.base01] = true,
+              [base16.base00 or ""] = true,
+              [base16.base01 or ""] = true,
             }
 
             local all = vim.api.nvim_get_hl(0, {})

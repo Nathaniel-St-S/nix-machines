@@ -45,6 +45,8 @@ inputs.nixpkgs.lib.nixosSystem {
 
           my.boot.kernel = lib.mkIf (host.kernel != null) host.kernel;
           my.disk.device = lib.mkIf (host.disk != null) host.disk;
+          my.disk.mirror = host.mirrorDisk;
+          my.disk.layout = host.filesystem;
 
           home-manager = {
             useGlobalPkgs = true;

@@ -9,6 +9,7 @@
       in
       {
         imports = [ inputs.preservation.nixosModules.preservation ];
+        my.persistence.enable = true;
         fileSystems."/persist".neededForBoot = true;
         age.identityPaths = [ "/persist/etc/age/key.txt" ];
         systemd.tmpfiles.rules = [

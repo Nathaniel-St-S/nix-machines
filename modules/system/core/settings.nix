@@ -9,6 +9,7 @@ _: {
     {
       options.my = {
         allowUnfree = lib.mkEnableOption "globally allow all unfree packages";
+        mutableEtc = lib.mkEnableOption "a writable /etc overlay";
         allowedUnfreePackages = lib.mkOption {
           type = lib.types.listOf lib.types.str;
           default = [ ];
@@ -47,7 +48,7 @@ _: {
           etc = {
             overlay = {
               enable = true;
-              mutable = false;
+              mutable = config.my.mutableEtc;
             };
           };
         };

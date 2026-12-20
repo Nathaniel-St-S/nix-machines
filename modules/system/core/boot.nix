@@ -50,6 +50,7 @@ _: {
           type = lib.types.enum [
             "default"
             "latest"
+            "latest_zfs"
             "zen"
             "xanmod"
             "xanmod_latest"
@@ -97,6 +98,13 @@ _: {
               efiSupport = true;
               configurationLimit = lib.mkIf cfg.limitBoots cfg.bootLimit;
               device = "nodev";
+              mirroredBoots = lib.mkIf (config.my.disk.mirror != null) [
+                {
+                  devices = [ "nodev" ];
+                  path = "/boot-fallback";
+                  efiSysMountPoint = "/boot-fallback";
+                }
+              ];
             };
             efi.canTouchEfiVariables = true;
             inherit (cfg) timeout;
@@ -123,6 +131,7 @@ _: {
             {
               default = pkgs.linuxPackages;
               latest = pkgs.linuxPackages_latest;
+              latest_zfs = pkgs.linuxPackages_7_3;
               zen = pkgs.linuxPackages_zen;
               xanmod = pkgs.linuxPackages_xanmod;
               xanmod_latest = pkgs.linuxPackages_xanmod_latest;

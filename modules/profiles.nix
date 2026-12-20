@@ -111,5 +111,58 @@ in
           HandleLidSwitchExternalPower = "suspend";
         };
       };
+
+    containers = {
+      imports = with m; [
+        # calibreweb
+        containers
+        # flaresolverr
+        # homarr
+        jellyseer
+        kavita
+        # navidrome
+      ];
+    };
+
+    services = {
+      imports = with m; [
+        adgaurd
+        authentik
+        avahi
+        cloudflared
+        collabora-online
+        endlessh
+        fail2ban
+        grafana
+        # [TODO]: Re-Enable when I have the proper hardware to support home automation
+        # home-assistant
+        immich
+        jellyfin
+        # lidarr
+        # lldap
+        nextcloud
+        nginx
+        # website
+        prometheus
+        # prowlarr
+        tailscale
+        # transmission
+        vaultwarden
+        mullvad
+        zfs
+      ];
+    };
+
+    server = {
+      imports =
+        (with p; [
+          containers
+          services
+        ])
+        ++ (with m; [
+          acls
+          # notifications
+        ]);
+    };
   };
 }

@@ -1,5 +1,5 @@
 _: {
-  local.modules.ssh.system = { config, ... }: {
+  local.modules.ssh.system = { lib, config, ... }: {
     services.openssh = {
       enable = true;
       allowSFTP = false;
@@ -21,7 +21,7 @@ _: {
         ClientAliveInterval = 120;
         ClientAliveCountMax = 10;
       };
-      hostKeys = [
+      hostKeys = lib.mkIf config.my.persistence.enable [
         {
           path = "/persist/etc/ssh/ssh_host_ed25519_key";
           type = "ed25519";

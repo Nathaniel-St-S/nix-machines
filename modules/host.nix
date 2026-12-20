@@ -49,6 +49,21 @@ in
               description = "Disk disko formats at install time. Must be a by-id disk path.";
             };
 
+            mirrorDisk = mkOption {
+              type = types.nullOr (types.strMatching "/dev/disk/by-id/.+");
+              default = null;
+              description = "Second disk mirrored with `disk`. Only used by the zfs filesystem.";
+            };
+
+            filesystem = mkOption {
+              type = types.enum [
+                "btrfs"
+                "zfs"
+              ];
+              default = "btrfs";
+              description = "Filesystem layout disko creates on `disk`.";
+            };
+
             kernel = mkOption {
               type = types.nullOr types.str;
               default = null;

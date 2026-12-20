@@ -33,11 +33,25 @@ in
             type = lib.types.str;
             default = "/home/${config.my.username}/Dotfiles";
           };
+          cloudflaredTarget = lib.mkOption {
+            type = lib.types.str;
+            default = "6c5406f9-70a2-43a1-93ec-28423dc9e372";
+          };
+          extraPackages = lib.mkOption {
+            type = lib.types.listOf lib.types.package;
+            default = [ ];
+            description = "Extra system packages for this host.";
+          };
           rootDevice = lib.mkOption {
             type = lib.types.str;
             default = config.fileSystems."/".device;
           };
           persistence = persistenceOpts // {
+            enable = lib.mkOption {
+              type = lib.types.bool;
+              default = false;
+              description = "Whether this host keeps state on /persist (set by the preservation module).";
+            };
             warnIfDisabled = lib.mkOption {
               type = lib.types.bool;
               default = true;
@@ -103,7 +117,8 @@ in
         config = {
           environment.systemPackages = [
             inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
-          ];
+          ]
+          ++ config.my.extraPackages;
           home-manager.extraSpecialArgs = {
             username = config.my.username;
             flakePath = config.my.flakePath;
@@ -112,9 +127,16 @@ in
       };
 
     home =
-      { osConfig, ... }:
+      { osConfig, config, ... }:
       {
+        config.home.packages = config.my.extraPackages;
+
         options.my = {
+          extraPackages = lib.mkOption {
+            type = lib.types.listOf lib.types.package;
+            default = [ ];
+            description = "Extra home packages for this user.";
+          };
           persistence = persistenceOpts;
           theme = lib.mkOption {
             type = lib.types.attrs;

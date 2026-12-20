@@ -18,7 +18,7 @@ _: {
         description = "Additional Btrfs directories on separate drives to receive incremental @persist snapshots.";
       };
 
-      config = {
+      config = lib.mkIf (config.my.disk.layout == "btrfs") {
         fileSystems."/btrfs" = {
           device = config.my.rootDevice;
           fsType = "btrfs";
