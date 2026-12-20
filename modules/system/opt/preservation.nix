@@ -28,14 +28,14 @@
               "/var/lib/systemd"
               "/var/log"
             ]
-            ++ lib.unique (config.my.persistence.directories);
+            ++ lib.unique config.my.persistence.directories;
             files = [
               {
                 file = "/etc/machine-id";
                 inInitrd = true;
               }
             ]
-            ++ lib.unique (config.my.persistence.files);
+            ++ lib.unique config.my.persistence.files;
             users.${username} = {
               commonMountOptions = [ "x-gvfs-hide" ];
               directories = [
@@ -49,8 +49,8 @@
                 }
                 ".local/state/wireplumber"
               ]
-              ++ lib.unique (hm.directories);
-              files = lib.unique (hm.files);
+              ++ lib.unique hm.directories;
+              files = lib.unique hm.files;
             };
           };
         };

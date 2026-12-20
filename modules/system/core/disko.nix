@@ -80,50 +80,49 @@
 
       config.disko.devices = lib.mkMerge [
         (lib.mkIf (cfg.layout == "btrfs") {
-          disk.main =
-            {
-              type = "disk";
-              device = config.my.disk.device;
-              content = {
-                type = "gpt";
-                partitions = {
-                  ESP = {
-                    label = bootLabel;
-                    size = "1G";
-                    type = "EF00";
-                    content = {
-                      type = "filesystem";
-                      format = "vfat";
-                      mountpoint = "/boot";
-                      mountOptions = [
-                        "fmask=0077"
-                        "dmask=0077"
-                      ];
-                    };
+          disk.main = {
+            type = "disk";
+            device = config.my.disk.device;
+            content = {
+              type = "gpt";
+              partitions = {
+                ESP = {
+                  label = bootLabel;
+                  size = "1G";
+                  type = "EF00";
+                  content = {
+                    type = "filesystem";
+                    format = "vfat";
+                    mountpoint = "/boot";
+                    mountOptions = [
+                      "fmask=0077"
+                      "dmask=0077"
+                    ];
                   };
-                  root = {
-                    label = rootLabel;
-                    size = "100%";
-                    content =
-                      if config.my.disk.encrypt then
-                        {
-                          type = "luks";
-                          name = "cryptroot";
-                          settings.crypttabExtraOpts = [ "tpm2-device=auto" ];
-                          content = btrfs;
-                        }
-                      else
-                        btrfs;
-                  };
+                };
+                root = {
+                  label = rootLabel;
+                  size = "100%";
+                  content =
+                    if config.my.disk.encrypt then
+                      {
+                        type = "luks";
+                        name = "cryptroot";
+                        settings.crypttabExtraOpts = [ "tpm2-device=auto" ];
+                        content = btrfs;
+                      }
+                    else
+                      btrfs;
                 };
               };
             };
+          };
         })
 
         (lib.mkIf (cfg.layout == "zfs") {
           disk.main = {
             type = "disk";
-            device = cfg.device;
+            inherit (cfg) device;
             content = {
               type = "gpt";
               partitions = {

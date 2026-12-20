@@ -1,11 +1,6 @@
-{ ... }:
-{
+_: {
   local.modules.avahi.system =
     {
-      inputs,
-      lib,
-      config,
-      pkgs,
       ...
     }:
     {

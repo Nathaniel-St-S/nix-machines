@@ -1,9 +1,6 @@
-{ ... }:
-{
+_: {
   local.modules.containers.system =
     {
-      config,
-      lib,
       pkgs,
       ...
     }:

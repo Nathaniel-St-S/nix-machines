@@ -155,7 +155,7 @@
                 };
                 cursor = {
                   theme = cursor.name;
-                  size = cursor.size;
+                  inherit (cursor) size;
                   follows_focus = true;
                   hide_when_typing = true;
                   hide_timeout_ms = 1000;
