@@ -12,13 +12,13 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Check formatting (nixfmt)
-        run: nix run --inputs-from . nixpkgs#nixfmt -- --check .
+      - name: Check formatting
+        run: nix run --inputs-from . nixpkgs#nixfmt-tree -- --ci
 
-      - name: Lint (statix)
+      - name: Lint
         if: always()
         run: nix run --inputs-from . nixpkgs#statix -- check .
 
-      - name: Check dead code (deadnix)
+      - name: Check dead code
         if: always()
         run: nix run --inputs-from . nixpkgs#deadnix -- --fail .
