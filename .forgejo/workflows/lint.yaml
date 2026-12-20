@@ -1,0 +1,24 @@
+name: Lint & Format
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint:
+    runs-on: native
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Check formatting (nixfmt)
+        run: nix run --inputs-from . nixpkgs#nixfmt -- --check .
+
+      - name: Lint (statix)
+        if: always()
+        run: nix run --inputs-from . nixpkgs#statix -- check .
+
+      - name: Check dead code (deadnix)
+        if: always()
+        run: nix run --inputs-from . nixpkgs#deadnix -- --fail .

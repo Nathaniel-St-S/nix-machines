@@ -142,6 +142,7 @@ in
         # lldap
         nextcloud
         nginx
+        nightly-builder
         # website
         prometheus
         # prowlarr

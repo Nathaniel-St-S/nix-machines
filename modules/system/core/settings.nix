@@ -66,8 +66,8 @@ _: {
             allow-import-from-derivation = false;
             warn-dirty = false;
             flake-registry = "";
-            min-free = 5 * 1024 * 1024 * 1024; # 5G
-            max-free = 20 * 1024 * 1024 * 1024; # 20G
+            min-free = lib.mkDefault (5 * 1024 * 1024 * 1024); # 5G
+            max-free = lib.mkDefault (20 * 1024 * 1024 * 1024); # 20G
             max-jobs = lib.mkDefault "auto";
             http-connections = 50;
             max-substitution-jobs = 32;
@@ -76,15 +76,18 @@ _: {
             connect-timeout = 5;
             auto-allocate-uids = true;
             use-cgroups = true;
+            fallback = true; # build from source if a cache is down.
             extra-substituters = [
               "https://afnix-hydra.s3-bulk-web.afnix.fr/" # lix cache
               "https://noctalia.cachix.org" # noctalia bindings for nixos
               "https://nix-community.cachix.org" # extra nix community cache
+              "http://home-server:5050?priority=50" # home-server cache
             ];
             extra-trusted-public-keys = [
               "afnix:oqt801y+IwJ09XRtNDQYCKb7zuCw9DQXQk8fDWPkwxM=" # lix pkgs key
               "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" # noctalia key
               "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=" # community cache key
+              "cache.nscshomeserver.xyz-1:Cu2yPAQCJSCYa6aYDgmtsxBEINtZz51DmgTsxaRpiyE=" # server public key
             ];
             experimental-features = [
               "nix-command"
@@ -93,7 +96,6 @@ _: {
               "auto-allocate-uids"
               "pipe-operator"
             ];
-            fallback = true; # build from source if a cache is down. *cough* *cough* xdd
           };
         };
         documentation.enable = false;

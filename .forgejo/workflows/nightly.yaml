@@ -1,0 +1,33 @@
+name: Nightly Build & Cache
+
+on:
+  schedule:
+    - cron: '30 0 * * *'
+      timezone: America/New_York
+  workflow_dispatch:
+
+enable-email-notifications: true
+
+concurrency:
+  group: nix-machines-nightly
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: native
+    timeout-minutes: 720
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Run nightly build and diff
+        run: ./scripts/nightly-build.sh
+
+      - name: Commit and push updated flake.lock
+        run: |
+          if [ -z "$(git status --porcelain flake.lock)" ]; then
+            echo "No changes to flake.lock"
+            exit 0
+          fi
+          git -c user.name="nightly-ci" -c user.email="ci@nscshomeserver.xyz" \
+            commit -m "flake: nightly bump" flake.lock
+          git push origin HEAD:master

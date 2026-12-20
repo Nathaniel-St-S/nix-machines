@@ -50,7 +50,7 @@ _: {
           gui.enable = cfg.gui;
         };
         services.resolved = {
-          enable = true;
+          enable = cfg.customDns == null;
           settings.Resolve.DNSStubListener = lib.mkIf (cfg.customDns != null) false;
         };
         environment.etc."mullvad-vpn" = lib.mkIf config.my.persistence.enable {
@@ -120,6 +120,8 @@ _: {
         };
 
         systemd.tmpfiles.rules = lib.optional config.my.persistence.enable "d /persist/etc/mullvad-vpn 0755 root root -";
+        networking.nameservers = lib.mkIf (cfg.customDns != null) [ cfg.customDns ];
+        networking.resolvconf.useLocalResolver = lib.mkIf (cfg.customDns == "127.0.0.1") true;
         my.persistence.directories = [
           "/var/lib/mullvad-vpn"
           "/var/cache/mullvad-vpn"
