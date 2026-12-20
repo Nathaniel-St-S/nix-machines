@@ -20,47 +20,49 @@
         };
       };
 
-      services.forgejo-runner.instances.default = {
-        enable = true;
-        runtimes.host = true;
-        hostPackages = with pkgs; [
-          config.nix.package
-          bash
-          coreutils
-          findutils
-          gawk
-          git
-          nodejs
-          openssh
-        ];
-        settings = {
-          runner = {
-            capacity = 2;
-            labels = [ "native:host" ];
-            timeout = "12h";
-            envs.GIT_SSH_COMMAND = "ssh -i /run/credentials/forgejo-runner-default.service/secrets-fetch-key -o IdentitiesOnly=yes";
+      services = {
+        forgejo-runner.instances.default = {
+          enable = true;
+          runtimes.host = true;
+          hostPackages = with pkgs; [
+            config.nix.package
+            bash
+            coreutils
+            findutils
+            gawk
+            git
+            nodejs
+            openssh
+          ];
+          settings = {
+            runner = {
+              capacity = 2;
+              labels = [ "native:host" ];
+              timeout = "12h";
+              envs.GIT_SSH_COMMAND = "ssh -i /run/credentials/forgejo-runner-default.service/secrets-fetch-key -o IdentitiesOnly=yes";
+            };
+            server.connections.default = {
+              url = "https://codeberg.org";
+              uuid = "2b379bab-6355-4281-8816-bf31a59d03a1";
+            };
           };
-          server.connections.default = {
-            url = "https://codeberg.org";
-            uuid = "2b379bab-6355-4281-8816-bf31a59d03a1";
-          };
+          secrets.server.connections.default.token_url = config.age.secrets.forgejo-runner-token.path;
         };
-        secrets.server.connections.default.token_url = config.age.secrets.forgejo-runner-token.path;
+
+        harmonia.cache = {
+          enable = true;
+          signKeyPaths = [ config.age.secrets.harmonia-signing-key.path ];
+          settings.bind = "[::]:5050";
+        };
+
+        tailscale.enable = true;
       };
 
       systemd.services.forgejo-runner-default.serviceConfig.LoadCredential = [
         "secrets-fetch-key:${config.age.secrets.forgejo-runner-fetch-key.path}"
       ];
 
-      services.harmonia.cache = {
-        enable = true;
-        signKeyPaths = [ config.age.secrets.harmonia-signing-key.path ];
-        settings.bind = "[::]:5050";
-      };
-
-      services.tailscale.enable = true;
       networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 5050 ];
-
       programs.ssh.knownHosts."codeberg.org".publicKey =
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIVIC02vnjFyL+I4RHfvIGNtOgJMe769VTF1VR4EB3ZB";
 

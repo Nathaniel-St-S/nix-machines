@@ -43,10 +43,14 @@ inputs.nixpkgs.lib.nixosSystem {
             detected.dhcp.enable = lib.mkDefault false;
           };
 
-          my.boot.kernel = lib.mkIf (host.kernel != null) host.kernel;
-          my.disk.device = lib.mkIf (host.disk != null) host.disk;
-          my.disk.mirror = host.mirrorDisk;
-          my.disk.layout = host.filesystem;
+          my = {
+            boot.kernel = lib.mkIf (host.kernel != null) host.kernel;
+            disk = {
+              device = lib.mkIf (host.disk != null) host.disk;
+              mirror = host.mirrorDisk;
+              layout = host.filesystem;
+            };
+          };
 
           home-manager = {
             useGlobalPkgs = true;

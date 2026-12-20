@@ -1,9 +1,11 @@
 _: {
   local.modules.gnome-desktop = { lib, ... }: {
     system = {
-      services.desktopManager.gnome.enable = true;
-      services.gnome.gnome-keyring.enable = true;
-      services.colord.enable = lib.mkForce false;
+      services = {
+        desktopManager.gnome.enable = true;
+        gnome.gnome-keyring.enable = true;
+        colord.enable = lib.mkForce false;
+      };
       security.pam.services.greetd.enableGnomeKeyring = true;
 
       my.persistence.directories = [

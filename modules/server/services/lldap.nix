@@ -12,17 +12,25 @@ _: {
         mode = "0400";
       };
 
-      systemd.services.lldap.preStart = ''
-        if [ ! -f /var/lib/lldap/cert.pem ]; then
-          ${pkgs.openssl}/bin/openssl req -x509 -newkey rsa:2048 -nodes \
-            -keyout /var/lib/lldap/key.pem \
-            -out /var/lib/lldap/cert.pem \
-            -days 3650 \
-            -subj "/CN=localhost"
-          chown lldap:lldap /var/lib/lldap/key.pem /var/lib/lldap/cert.pem
-          chmod 600 /var/lib/lldap/key.pem
-        fi
-      '';
+      systemd.services.lldap = {
+        preStart = ''
+          if [ ! -f /var/lib/lldap/cert.pem ]; then
+            ${pkgs.openssl}/bin/openssl req -x509 -newkey rsa:2048 -nodes \
+              -keyout /var/lib/lldap/key.pem \
+              -out /var/lib/lldap/cert.pem \
+              -days 3650 \
+              -subj "/CN=localhost"
+            chown lldap:lldap /var/lib/lldap/key.pem /var/lib/lldap/cert.pem
+            chmod 600 /var/lib/lldap/key.pem
+          fi
+        '';
+
+        serviceConfig.LoadCredential = [
+          "lldap-admin-password:${config.age.secrets.lldap-admin-password.path}"
+        ];
+
+        unitConfig.OnFailure = "notify-email@lldap.service";
+      };
 
       services.lldap = {
         enable = true;
@@ -45,11 +53,5 @@ _: {
           };
         };
       };
-
-      systemd.services.lldap.serviceConfig.LoadCredential = [
-        "lldap-admin-password:${config.age.secrets.lldap-admin-password.path}"
-      ];
-
-      systemd.services.lldap.unitConfig.OnFailure = "notify-email@lldap.service";
     };
 }
