@@ -9,7 +9,10 @@ _: {
     {
       options.my = {
         allowUnfree = lib.mkEnableOption "globally allow all unfree packages";
-        mutableEtc = lib.mkEnableOption "a writable /etc overlay";
+        etcOverlay = lib.mkOption {
+          type = lib.types.bool;
+          default = true;
+        };
         allowedUnfreePackages = lib.mkOption {
           type = lib.types.listOf lib.types.str;
           default = [ ];
@@ -47,8 +50,8 @@ _: {
           };
           etc = {
             overlay = {
-              enable = true;
-              mutable = config.my.mutableEtc;
+              enable = config.my.etcOverlay;
+              mutable = false;
             };
           };
         };
@@ -90,7 +93,7 @@ _: {
               "auto-allocate-uids"
               "pipe-operator"
             ];
-            fallback = true; # build from source if a cache is down.
+            fallback = true; # build from source if a cache is down. *cough* *cough* xdd
           };
         };
         documentation.enable = false;

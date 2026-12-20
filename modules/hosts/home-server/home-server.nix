@@ -24,7 +24,7 @@ _: {
             };
             networking.networkmanager = false;
             persistence.warnIfDisabled = false;
-            mutableEtc = true;
+            etcOverlay = false;
             flakePath = "/srv/server-config";
             allowUnfree = true;
             user.extraGroups = [
