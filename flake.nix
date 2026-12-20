@@ -6,16 +6,8 @@
 
     preservation.url = "github:nix-community/preservation";
 
-    # This is deciding what version of lix to build against for from-source builds.
     lix = {
-      url = "git+https://git.lix.systems/lix-project/lix?ref=main&shallow=1";
-      flake = false;
-    };
-
-    lix-module = {
-      url = "git+https://git.lix.systems/lix-project/nixos-module?ref=main&shallow=1";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.lix.follows = "lix"; # This forces lix to build from source
+      url = "https://git.lix.systems/lix-project/lix/archive/main.tar.gz";
     };
 
     flake-parts = {

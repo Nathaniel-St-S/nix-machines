@@ -90,7 +90,7 @@ _: {
               "auto-allocate-uids"
               "pipe-operator"
             ];
-            fallback = true; # build from source if a cache is down. *cough* *cough* xdd
+            fallback = true; # build from source if a cache is down.
           };
         };
         documentation.enable = false;

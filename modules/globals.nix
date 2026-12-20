@@ -21,7 +21,7 @@ in
         imports = [
           inputs.home-manager.nixosModules.home-manager
           inputs.agenix.nixosModules.default
-          inputs.lix-module.nixosModules.default
+          inputs.lix.nixosModules.default
         ];
 
         options.my = {
