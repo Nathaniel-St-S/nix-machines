@@ -790,7 +790,7 @@
           -- highlight yanked text
           vim.api.nvim_create_autocmd("TextYankPost", {
             group    = augroup,
-            callback = function() vim.hl.on_yank() end,
+            callback = function() vim.hl.hl_op() end,
           })
 
           -- resize buffers on window resize
