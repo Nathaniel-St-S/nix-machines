@@ -30,4 +30,4 @@ jobs:
           fi
           git -c user.name="nightly-ci" -c user.email="ci@nscshomeserver.xyz" \
             commit -m "flake: nightly bump" flake.lock
-          git push origin HEAD:master
+          git push "https://x-access-token:${{ github.token }}@codeberg.org/${{ github.repository }}.git" HEAD:master
