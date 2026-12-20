@@ -135,7 +135,6 @@
                   offset_y = 5;
                 };
                 tab_bar = {
-                  style = "titles"; # | indicator
                   position = "top"; # | left
                   height = 24; # | 6
                   hide_when_single = false;

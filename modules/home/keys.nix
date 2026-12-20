@@ -163,8 +163,6 @@ _: {
         "Mod+Tab" = act.workspaceLast;
         "Mod+BracketLeft" = act.consumeOrExpel "left";
         "Mod+BracketRight" = act.consumeOrExpel "right";
-        "Mod+Comma" = act.consume;
-        "Mod+Period" = act.expel;
         "Mod+R" = act.cycleWidth false;
         "Mod+Alt+R" = act.cycleWidth true;
         "Mod+Shift+R" = act.cycleHeight;
@@ -221,8 +219,10 @@ _: {
           compositors = [ "umbriel" ];
         };
         "Mod+Shift+Tab" = act.umbriel "scratchpad-focus-next";
-        "Mod+Ctrl+Comma" = act.umbriel "column-focus-tab-previous";
-        "Mod+Ctrl+Period" = act.umbriel "column-focus-tab-next";
+        "Mod+Comma" = act.umbriel "column-focus-tab-previous";
+        "Mod+Period" = act.umbriel "column-focus-tab-next";
+        "Mod+Shift+Comma" = act.umbriel "column-move-tab-previous";
+        "Mod+Shift+Period" = act.umbriel "column-move-tab-next";
         "Mod+Alt+Comma" = act.umbriel "column-move-tab-previous";
         "Mod+Alt+Period" = act.umbriel "column-move-tab-next";
         "Mod+Shift+B" = act.umbriel "column-toggle-tab-bar";
