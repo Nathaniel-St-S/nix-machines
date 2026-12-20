@@ -30,6 +30,10 @@ nix flake check --option eval-cache false
 
 mkdir -p "$ROOTS_DIR"
 TARGETS=()
+mkdir -p "$ROOTS_DIR"
+TARGETS=()
+for host in "${HOSTS[@]}"; do
+  TARGETS+=(".#nixosConfigurations.${host}.config.system.build.toplevel")
 done
 
 log "Building hosts: ${HOSTS[*]}"
