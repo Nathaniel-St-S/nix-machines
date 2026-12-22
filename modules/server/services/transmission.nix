@@ -8,6 +8,11 @@ _: {
       "A+ /srv/media/music - - - - group:transmission:rwx"
     ];
 
+    systemd.services.transmission.vpnConfinement = {
+      enable = true;
+      vpnNamespace = "mullvad";
+    };
+
     services.transmission = {
       enable = true;
       openFirewall = true;

@@ -116,7 +116,6 @@ in
       imports = with m; [
         # calibreweb
         containers
-        # flaresolverr
         # homarr
         jellyseer
         kavita
@@ -133,23 +132,24 @@ in
         collabora-online
         endlessh
         fail2ban
+        flaresolverr
         grafana
         # [TODO]: Re-Enable when I have the proper hardware to support home automation
         # home-assistant
         immich
         jellyfin
-        # lidarr
+        lidarr
         # lldap
         nextcloud
         nginx
         nightly-builder
         # website
         prometheus
-        # prowlarr
+        prowlarr
         tailscale
-        # transmission
+        transmission
         vaultwarden
-        mullvad
+        vpn-namespace
         zfs
       ];
     };

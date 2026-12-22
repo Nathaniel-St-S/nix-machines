@@ -779,6 +779,7 @@
         "preservation": "preservation",
         "secrets": "secrets",
         "umbriel": "umbriel",
+        "vpn-confinement": "vpn-confinement",
         "wallpapers": "wallpapers",
         "zen-browser": "zen-browser"
       }
@@ -807,10 +808,10 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1797760157,
-        "narHash": "sha256-mIFQXzPQg3qUpXUNKrxsaWmbFMpeM6IRfxPq2uvxi2o=",
+        "lastModified": 1797912533,
+        "narHash": "sha256-bld/OCjgH0x6wUv9tl2THpu8orVXivEW9n0JOhs4Z/g=",
         "ref": "master",
-        "rev": "18efe78956ece8cc4292ee50d43f9c2fbb398848",
+        "rev": "b9e55388583de62eaba57ac031ad145b9ace9d33",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@codeberg.org/Nathaniel-St-S/secrets"
@@ -897,6 +898,21 @@
       "original": {
         "owner": "pyproject-nix",
         "repo": "uv2nix",
+        "type": "github"
+      }
+    },
+    "vpn-confinement": {
+      "locked": {
+        "lastModified": 1796942940,
+        "narHash": "sha256-b+WGxoM76hqS2oGzGmqbSLLsF622stZf4FCMEM5Z0zM=",
+        "owner": "Maroka-chan",
+        "repo": "VPN-Confinement",
+        "rev": "73836e4c0ea2d6bab55f985bf0b4d699b28fb8df",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Maroka-chan",
+        "repo": "VPN-Confinement",
         "type": "github"
       }
     },

@@ -31,10 +31,17 @@ _: {
             };
           };
           stevenblack.enable = true;
-          firewall.enable = true;
+          firewall = {
+            enable = true;
+            checkReversePath = "loose";
+            trustedInterfaces = [ "tailscale0" ];
+          };
         };
         services.resolved.settings.Resolve.DNSOverTLS = "opportunistic";
-        services.tailscale.enable = true;
+        services.tailscale = {
+          enable = true;
+          openFirewall = true;
+        };
         systemd.services.NetworkManager-wait-online.enable = false;
         my.persistence.directories = [
           "/var/lib/tailscale"

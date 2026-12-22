@@ -9,7 +9,13 @@ _: {
       "A+ /srv/media/downloads/lidarr - - - - group:lidarr:rwx"
     ];
 
-    systemd.services.lidarr.serviceConfig.UMask = "0002";
+    systemd.services.lidarr = {
+      vpnConfinement = {
+        enable = true;
+        vpnNamespace = "mullvad";
+      };
+      serviceConfig.UMask = "0002";
+    };
 
     services.lidarr = {
       enable = true;

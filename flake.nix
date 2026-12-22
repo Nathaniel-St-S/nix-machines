@@ -3,7 +3,7 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
     wallpapers.url = "git+https://codeberg.org/Nathaniel-St-S/backgrounds.git";
-
+    vpn-confinement.url = "github:Maroka-chan/VPN-Confinement";
     preservation.url = "github:nix-community/preservation";
 
     lix = {

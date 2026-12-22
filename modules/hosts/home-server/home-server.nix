@@ -41,13 +41,6 @@ _: {
                 options.mountpoint = "/srv/media";
               };
             };
-            mullvad = {
-              gui = false;
-              allowLan = true;
-              customDns = "127.0.0.1";
-              bypassSubnets = [ "192.168.1.0/24" ];
-            };
-
             extraPackages = with pkgs; [
               # System essentials
               psmisc
