@@ -70,6 +70,11 @@ _: {
           MemoryMax = "11G";
         };
       }
+      ({ pkgs, ... }: {
+        my.extraPackages = with pkgs; [
+          cine
+        ];
+      })
     ];
 
     homeModules = [
