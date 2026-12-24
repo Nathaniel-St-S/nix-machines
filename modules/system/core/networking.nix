@@ -37,12 +37,10 @@ _: {
         };
         services.resolved.settings.Resolve.DNSOverTLS = "opportunistic";
         systemd.services.NetworkManager-wait-online.enable = false;
-        my.persistence.directories =
-          [ ]
-          ++ lib.optionals cfg.networkmanager [
-            "/var/lib/NetworkManager"
-            "/var/lib/iwd"
-          ];
+        my.persistence.directories = lib.optionals cfg.networkmanager [
+          "/var/lib/NetworkManager"
+          "/var/lib/iwd"
+        ];
       };
     };
 }
