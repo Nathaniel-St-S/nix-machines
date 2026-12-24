@@ -31,6 +31,7 @@ in
         disko
         assertions
         display-manager
+        tailscale
       ]);
     };
 

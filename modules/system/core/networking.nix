@@ -33,23 +33,16 @@ _: {
           stevenblack.enable = true;
           firewall = {
             enable = true;
-            checkReversePath = "loose";
-            trustedInterfaces = [ "tailscale0" ];
           };
         };
         services.resolved.settings.Resolve.DNSOverTLS = "opportunistic";
-        services.tailscale = {
-          enable = true;
-          openFirewall = true;
-        };
         systemd.services.NetworkManager-wait-online.enable = false;
-        my.persistence.directories = [
-          "/var/lib/tailscale"
-        ]
-        ++ lib.optionals cfg.networkmanager [
-          "/var/lib/NetworkManager"
-          "/var/lib/iwd"
-        ];
+        my.persistence.directories =
+          [ ]
+          ++ lib.optionals cfg.networkmanager [
+            "/var/lib/NetworkManager"
+            "/var/lib/iwd"
+          ];
       };
     };
 }
