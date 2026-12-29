@@ -36,11 +36,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1797858061,
-        "narHash": "sha256-WQ+pwkcUInhBW33AMmq15uCxGnYKNOu5m7NGxGDT7wM=",
+        "lastModified": 1798475995,
+        "narHash": "sha256-k/PKoX8SIKEdd/o0DVzMRYm8dpirGWvoZScPwI1NDoA=",
         "owner": "nix-community",
         "repo": "authentik-nix",
-        "rev": "2b6fe5d4598d21b75c09b9caf4f6091958685911",
+        "rev": "09aaee5702580bc1e0fd7d95f0c99335934ac2af",
         "type": "github"
       },
       "original": {
@@ -52,16 +52,16 @@
     "authentik-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1795625680,
-        "narHash": "sha256-O76dXzlBCc5L7Ewry7Kl2FRhYZ/GBw7O5JCKgLRVI6M=",
+        "lastModified": 1797493095,
+        "narHash": "sha256-RJppOAtkdsJ6muw2/Hdg9siwAUcSHoJxPR4HxkQf3dg=",
         "owner": "goauthentik",
         "repo": "authentik",
-        "rev": "37f6d5ecba4c29ad63bb60b1f0fe742560dcb050",
+        "rev": "c306447fdeff77b34c2600f70bc0c47d5edec516",
         "type": "github"
       },
       "original": {
         "owner": "goauthentik",
-        "ref": "version/2026.8.7",
+        "ref": "version/2026.11.1",
         "repo": "authentik",
         "type": "github"
       }
@@ -73,11 +73,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1798384871,
-        "narHash": "sha256-0UGZTILNnEjfw0sobRSKbs1hKRPp5hQuVeRFe7wRc8I=",
+        "lastModified": 1798458574,
+        "narHash": "sha256-UzZZIsjiqKsiOpcVw8NX3zKUlRxKSkEJklql6XtAy/o=",
         "owner": "chaotic-cx",
         "repo": "nyx",
-        "rev": "e13ce452a8c2c15f17858deef3192c72c3ee7c8f",
+        "rev": "e43eabf344d252c3f31f9d426b9c995020512ff8",
         "type": "github"
       },
       "original": {
@@ -90,11 +90,11 @@
     "client-ts-generator-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796652272,
-        "narHash": "sha256-8QVvNem561fPMuL1vkThEE880VCLqYqOS2HhMvt2hT4=",
+        "lastModified": 1797988611,
+        "narHash": "sha256-Q/aUBAbbUBbEi8kykTTx9UVe65Ve+4T1yaqI7AjlXzg=",
         "owner": "goauthentik",
         "repo": "client-ts",
-        "rev": "806b2aed84c5697aa10688875c0b8d11794dd056",
+        "rev": "220b781f501daa788d6e9b77abf1920f38eaf6fc",
         "type": "github"
       },
       "original": {
@@ -146,11 +146,11 @@
       },
       "locked": {
         "dir": "pkgs/firefox-addons",
-        "lastModified": 1798430571,
-        "narHash": "sha256-/jiAGhX+KANm0/34fsXAN9oJ86dki6cy2iR1SOWgaRo=",
+        "lastModified": 1798516967,
+        "narHash": "sha256-rxBGFfR+mlelFjalHEVWAyf3+qpbSZ2xsjXK6g9lIv0=",
         "ref": "refs/heads/master",
-        "rev": "0753b1da2614dba6758a2410ee517e82ae23228e",
-        "revCount": 5121,
+        "rev": "d8c7b1322b210d27ad76bf94ed9b786c989c586d",
+        "revCount": 5122,
         "type": "git",
         "url": "https://gitlab.com/rycee/nur-expressions.git"
       },
@@ -323,11 +323,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798366254,
-        "narHash": "sha256-ch9pyThdDWHOs9VjXe6V+c+N6cGraKo5vWpSzxM32To=",
+        "lastModified": 1798411770,
+        "narHash": "sha256-Fq6dx5k1qIfEomYQ8AI6b6bGb654LTu9h2vHEw7RZeE=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "e05b268846553278ff4a10ab21686c80ccd9547a",
+        "rev": "3162f22b2dec3fb49ae04d8b03f50a3cc251f086",
         "type": "github"
       },
       "original": {
@@ -343,11 +343,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798411770,
-        "narHash": "sha256-Fq6dx5k1qIfEomYQ8AI6b6bGb654LTu9h2vHEw7RZeE=",
+        "lastModified": 1798514847,
+        "narHash": "sha256-3JEi7V0iguDOFAt252uRymEme2RdtOt9zOkLywt3ktw=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "3162f22b2dec3fb49ae04d8b03f50a3cc251f086",
+        "rev": "eb92f53d53ba13dfb5066c8441e845a808005fd5",
         "type": "github"
       },
       "original": {
@@ -623,11 +623,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798370897,
-        "narHash": "sha256-JXM0ILeGxGYvsKJq0BWAog8u10eqSdiAPlAJWL3Ufx0=",
+        "lastModified": 1798462309,
+        "narHash": "sha256-HdhyYSxLeT6eNTXZYVec0yK1mMUg0WnhlzJ4uCCqTj8=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "d928fbf17a70f2def86da95146f9731d171cb68a",
+        "rev": "1da7c408fbd34a815b65dc43bbe3d7e399c6338e",
         "type": "github"
       },
       "original": {
@@ -863,11 +863,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1798417468,
-        "narHash": "sha256-9DFK6RxO7muyG/6LtCWwOEXcfkdoBhnDildI+GOrVK8=",
+        "lastModified": 1798514456,
+        "narHash": "sha256-iGv6FTQjtlI0StzMaVuAkXYmRKKdfA9eueE6jO8Zi/A=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "658c3dde622848d3c6e0fe5f059bb731941031bc",
+        "rev": "ad6a09d403695306d3c50f23c6d13594e56ca3a5",
         "type": "github"
       },
       "original": {
@@ -939,11 +939,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798359760,
-        "narHash": "sha256-QjYOiFXHAmVCUhVKnMhQL8huSvxVUyP1awxh7YjVk1w=",
+        "lastModified": 1798514015,
+        "narHash": "sha256-G1jFWLQMvDbr6v7wQfywu0IHrcuWoly7TX4cLG+YY1Q=",
         "owner": "noctalia-dev",
         "repo": "xdg-desktop-portal-umbriel",
-        "rev": "8ee4078cd2c2331d70c95b280a88d7cb1c5537ff",
+        "rev": "b9531575d394658b69f95fe3ba3c169c072f0b6a",
         "type": "github"
       },
       "original": {
