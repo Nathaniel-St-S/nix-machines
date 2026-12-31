@@ -143,7 +143,7 @@
 
               input = {
                 keyboard = {
-                  repeat_rate = 150;
+                  repeat_rate = 100; # noctalia clamped this to 100 the same day niri added release binds. Talk about a sign from god.
                   repeat_delay = 400;
                   numlock_toggle = true;
                 };
